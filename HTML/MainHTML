@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aigiri Yoga</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; background: #fff; }
+
+  /* NAV */
+  nav {
+    background: #1a4a2e;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .nav-logo span { color: #e8f5e9; font-size: 20px; font-weight: 600; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: #a5d6a7; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: #e8f5e9; }
+  .nav-cta {
+    background: #4caf50;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #388e3c; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a4a2e 0%, #2e7d32 40%, #66bb6a 100%);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero-logo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.4); margin-bottom: 24px; }
+  .hero h1 { color: #fff; font-size: 42px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+  .hero h1 span { color: #c8e6c9; }
+  .hero p { color: #c8e6c9; font-size: 17px; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+  .badge { background: rgba(255,255,255,0.15); color: #e8f5e9; border: 1px solid rgba(255,255,255,0.25); padding: 6px 16px; border-radius: 20px; font-size: 13px; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-green { background: #fff; color: #2e7d32; padding: 12px 28px; border-radius: 28px; text-decoration: none; font-size: 15px; font-weight: 600; transition: all 0.2s; display: inline-block; }
+  .btn-green:hover { background: #e8f5e9; }
+  .btn-outline-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); padding: 12px 28px; border-radius: 28px; text-decoration: none; font-size: 15px; font-weight: 500; transition: all 0.2s; display: inline-block; }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+
+  /* STATS BAR */
+  .stats-bar { background: #2e7d32; padding: 20px 40px; display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { color: #fff; font-size: 26px; font-weight: 700; }
+  .stat-label { color: #a5d6a7; font-size: 12px; margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 64px 40px; }
+  section:nth-child(even) { background: #f1f8f2; }
+  .section-header { text-align: center; margin-bottom: 44px; }
+  .section-tag { display: inline-block; background: #e8f5e9; color: #2e7d32; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 12px; letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase; }
+  .section-header h2 { font-size: 30px; font-weight: 700; color: #1a3a22; margin-bottom: 10px; }
+  .section-header p { color: #5a7a5e; font-size: 15px; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+  .divider { width: 48px; height: 4px; background: linear-gradient(90deg, #4caf50, #81c784); border-radius: 2px; margin: 14px auto 0; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto; }
+  .about-card { background: #fff; border: 1px solid #c8e6c9; border-radius: 16px; padding: 28px; }
+  .about-card h3 { font-size: 17px; font-weight: 600; color: #1a3a22; margin-bottom: 12px; }
+  .about-card p { font-size: 14px; color: #4a6a4e; line-height: 1.8; margin-bottom: 16px; }
+  .style-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .style-tag { background: #e8f5e9; color: #2e7d32; padding: 5px 14px; border-radius: 14px; font-size: 12px; font-weight: 500; border: 1px solid #c8e6c9; }
+  .info-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e8f5e9; }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { width: 32px; height: 32px; min-width: 32px; background: #e8f5e9; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .info-label { font-size: 11px; color: #7a9a7e; margin-bottom: 2px; }
+  .info-val { font-size: 13px; font-weight: 500; color: #1a3a22; }
+
+  /* GALLERY */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; margin: 0 auto; }
+  .gallery-item {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 12px;
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-item:hover { border-color: #4caf50; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+  .gallery-placeholder { font-size: 28px; }
+  .gallery-label { font-size: 12px; color: #4a7a4e; font-weight: 500; }
+  .gallery-add-note { text-align: center; margin-top: 20px; color: #7a9a7e; font-size: 13px; }
+
+  /* ACHIEVEMENTS */
+  .achievements-list { display: flex; flex-direction: column; gap: 14px; max-width: 700px; margin: 0 auto; }
+  .ach-item { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #c8e6c9; border-radius: 14px; padding: 18px 20px; transition: border-color 0.2s; }
+  .ach-item:hover { border-color: #4caf50; }
+  .ach-icon { width: 44px; height: 44px; min-width: 44px; background: linear-gradient(135deg, #4caf50, #81c784); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .ach-year { display: inline-block; background: #e8f5e9; color: #2e7d32; font-size: 11px; padding: 2px 8px; border-radius: 8px; margin-bottom: 4px; font-weight: 600; }
+  .ach-title { font-size: 15px; font-weight: 600; color: #1a3a22; margin-bottom: 3px; }
+  .ach-org { font-size: 12px; color: #6a8a6e; }
+
+  /* EVENTS */
+  .events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
+  .event-card { background: #fff; border: 1px solid #c8e6c9; border-radius: 14px; padding: 20px; transition: border-color 0.2s; }
+  .event-card:hover { border-color: #4caf50; }
+  .event-type { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 12px; border-radius: 10px; margin-bottom: 10px; }
+  .type-org { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .type-inv { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+  .event-title { font-size: 14px; font-weight: 600; color: #1a3a22; margin-bottom: 5px; }
+  .event-meta { font-size: 12px; color: #7a9a7e; display: flex; flex-direction: column; gap: 3px; }
+  .event-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 800px; margin: 0 auto; }
+  .price-card { border: 1px solid #c8e6c9; border-radius: 16px; overflow: hidden; }
+  .price-header { padding: 24px; text-align: center; }
+  .price-header.online { background: linear-gradient(135deg, #2e7d32, #4caf50); }
+  .price-header.offline { background: linear-gradient(135deg, #1a4a2e, #2e7d32); }
+  .price-icon { font-size: 32px; display: block; margin-bottom: 10px; }
+  .price-header h3 { color: #fff; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .price-header p { color: #c8e6c9; font-size: 12px; }
+  .price-body { padding: 20px; background: #fff; }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f8f2; }
+  .price-row:last-child { border-bottom: none; }
+  .price-name { font-size: 13px; color: #4a6a4e; }
+  .price-amount { font-size: 15px; font-weight: 700; color: #2e7d32; }
+  .price-note { font-size: 11px; color: #9aaa9e; margin-top: 2px; }
+  .pricing-note { text-align: center; margin-top: 24px; color: #7a9a7e; font-size: 13px; }
+  .pricing-note a { color: #2e7d32; text-decoration: none; font-weight: 500; }
+
+  /* CONTACT */
+  .contact-wrapper { max-width: 700px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 28px; }
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #c8e6c9;
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .contact-btn:hover { border-color: #4caf50; background: #f1f8f2; transform: translateY(-2px); }
+  .contact-btn-icon { width: 44px; height: 44px; min-width: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .icon-wa { background: #e8f5e9; }
+  .icon-ph { background: #e3f2fd; }
+  .icon-ig { background: #fce4ec; }
+  .icon-gm { background: #fff8e1; }
+  .contact-label { font-size: 11px; color: #9aaa9e; margin-bottom: 2px; }
+  .contact-val { font-size: 14px; font-weight: 600; color: #1a3a22; }
+  .contact-map { background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 14px; padding: 24px; text-align: center; }
+  .contact-map p { color: #4a6a4e; font-size: 14px; }
+
+  /* FOOTER */
+  footer { background: #1a4a2e; padding: 28px 40px; text-align: center; }
+  footer p { color: #7aaa7e; font-size: 13px; line-height: 1.8; }
+  footer a { color: #a5d6a7; text-decoration: none; }
+  .footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+  .footer-logo img { width: 40px; height: 40px; border-radius: 50%; }
+  .footer-logo span { color: #e8f5e9; font-size: 18px; font-weight: 600; }
+
+  /* SMOOTH SCROLL */
+  html { scroll-behavior: smooth; }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #a5d6a7;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* MOBILE NAV DRAWER */
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: #1a4a2e;
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .mobile-nav.open {
+    max-height: 320px;
+    padding: 16px 20px 20px;
+  }
+  .mobile-nav a {
+    color: #a5d6a7;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: block;
+  }
+  .mobile-nav a:last-child { border-bottom: none; }
+  .mobile-nav a:hover { color: #e8f5e9; }
+
+  /* WHATSAPP FLOATING BUTTON */
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none;
+    z-index: 999;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: wa-pulse 2s infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.7); }
+  @keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.8); }
+  }
+  .wa-tooltip {
+    position: fixed;
+    bottom: 32px;
+    right: 88px;
+    background: #1a4a2e;
+    color: #e8f5e9;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .wa-float:hover + .wa-tooltip { opacity: 1; }
+
+  /* TABLET — 768px */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: flex; }
+    .hero h1 { font-size: 32px; }
+    .stats-bar { gap: 28px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  /* MOBILE — 640px */
+  @media (max-width: 640px) {
+    nav { padding: 12px 20px; }
+    .hero { padding: 50px 20px; }
+    .hero h1 { font-size: 26px; }
+    .hero p { font-size: 14px; }
+    section { padding: 44px 20px; }
+    .about-grid, .events-grid, .pricing-grid, .contact-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { gap: 20px; padding: 16px 20px; }
+    .stat-num { font-size: 22px; }
+    .section-header h2 { font-size: 24px; }
+    .wa-float { bottom: 16px; right: 16px; width: 50px; height: 50px; font-size: 24px; }
+    .wa-tooltip { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="aigiri_logo.png" alt="Aigiri Yoga Logo" onerror="this.style.display='none'">
+    <span>Aigiri Yoga</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Session</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#achievements" onclick="closeMenu()">Achievements</a>
+  <a href="#events" onclick="closeMenu()">Events</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#contact" onclick="closeMenu()">Book a Session</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="aigiri_logo.png" alt="Aigiri Yoga" class="hero-logo" onerror="this.style.display='none'">
+  <h1>Welcome to <span>Aigiri Yoga</span></h1>
+  <p>Find your balance, discover your strength, and transform your life through the ancient practice of yoga — guided with care and intention.</p>
+  <div class="hero-badges">
+    <span class="badge">🧘 Hatha Yoga</span>
+    <span class="badge">🌿 Pranayama</span>
+    <span class="badge">🕉️ Meditation</span>
+    <span class="badge">📍 Indore</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-green">View Session Prices</a>
+    <a href="#contact" class="btn-outline-white">Get in Touch</a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Students Taught</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Events Organized</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Dedication</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">About Me</div>
+    <h2>Your yoga guide in Indore</h2>
+    <p>A certified yoga instructor bringing mindfulness, movement and breath together in every class.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>My story</h3>
+      <p>
+        <!-- REPLACE THIS with your own story -->
+        I am a passionate yoga instructor based in Indore, dedicated to helping students of all levels discover the transformative power of yoga. My journey started [X years ago] and since then I have guided hundreds of students toward better health, peace and strength.
+      </p>
+      <p>I believe yoga is not just exercise — it is a way of life.</p>
+      <div class="style-tags">
+        <span class="style-tag">Hatha Yoga</span>
+        <span class="style-tag">Pranayama</span>
+        <span class="style-tag">Meditation</span>
+        <span class="style-tag">Ashtanga</span>
+        <span class="style-tag">Yin Yoga</span>
+        <!-- Add your styles -->
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="info-row">
+        <div class="info-icon">🎓</div>
+        <div>
+          <div class="info-label">Qualification</div>
+          <div class="info-val">RYT 200 — Yoga Alliance</div>
+          <!-- REPLACE with your real certification -->
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-val">Indore, Madhya Pradesh</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Session timings</div>
+          <div class="info-val">Morning 6–8 AM · Evening 5–7 PM</div>
+          <!-- REPLACE with your timings -->
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🌐</div>
+        <div>
+          <div class="info-label">Sessions available</div>
+          <div class="info-val">Online (Zoom) & Offline (In-person)</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🗣️</div>
+        <div>
+          <div class="info-label">Languages</div>
+          <div class="info-val">Hindi &amp; English</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-tag">Gallery</div>
+    <h2>Moments from my journey</h2>
+    <p>Photos from my classes, events and practice sessions.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <!-- TO ADD YOUR PHOTO: replace "YOUR_PHOTO_1.jpg" with your actual image filename -->
+    <!-- If using a URL, replace with the full URL like https://... -->
+    <div class="gallery-item">
+      <img src="YOUR_PHOTO_1.jpg" alt="Yoga class" onerror="this.style.display='none'">
+      <div class="gallery-placeholder">📸</div>
+      <div class="gallery-label">Your photo 1</div>
+    </div>
+    <div class="gallery-item">
+      <img src="YOUR_PHOTO_2.jpg" alt="Yoga pose" onerror="this.style.display='none'">
+      <div class="gallery-placeholder">📸</div>
+      <div class="gallery-label">Your photo 2</div>
+    </div>
+    <div class="gallery-item">
+      <img src="YOUR_PHOTO_3.jpg" alt="Event" onerror="this.style.display='none'">
+      <div class="gallery-placeholder">📸</div>
+      <div class="gallery-label">Event photo</div>
+    </div>
+    <div class="gallery-item">
+      <img src="YOUR_PHOTO_4.jpg" alt="Workshop" onerror="this.style.display='none'">
+      <div class="gallery-placeholder">📸</div>
+      <div class="gallery-label">Workshop</div>
+    </div>
+    <div class="gallery-item">
+      <img src="YOUR_PHOTO_5.jpg" alt="Outdoor session" onerror="this.style.display='none'">
+      <div class="gallery-placeholder">📸</div>
+      <div class="gallery-label">Outdoor session</div>
+    </div>
+    <div class="gallery-item">
+      <img src="YOUR_PHOTO_6.jpg" alt="Certification" onerror="this.style.display='none'">
+      <div class="gallery-placeholder">📸</div>
+      <div class="gallery-label">Certification</div>
+    </div>
+  </div>
+  <p class="gallery-add-note">📌 Replace YOUR_PHOTO_1.jpg etc. with your actual image file names</p>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <div class="section-tag">Achievements</div>
+    <h2>Certifications & recognitions</h2>
+    <p>Milestones from my yoga journey that reflect my commitment to excellence.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="achievements-list">
+    <!-- REPLACE all below with your real achievements -->
+    <div class="ach-item">
+      <div class="ach-icon">🏅</div>
+      <div>
+        <div class="ach-year">2023</div>
+        <div class="ach-title">RYT 200 Certified Yoga Instructor</div>
+        <div class="ach-org">Yoga Alliance International</div>
+      </div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-icon">🏆</div>
+      <div>
+        <div class="ach-year">2024</div>
+        <div class="ach-title">Best Yoga Instructor Award</div>
+        <div class="ach-org">Add organization name here</div>
+      </div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-icon">⭐</div>
+      <div>
+        <div class="ach-year">2024</div>
+        <div class="ach-title">Featured speaker — Yoga Summit Indore</div>
+        <div class="ach-org">Add event organizer name here</div>
+      </div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-icon">📜</div>
+      <div>
+        <div class="ach-year">2022</div>
+        <div class="ach-title">Advanced Pranayama Certification</div>
+        <div class="ach-org">Add institution name here</div>
+      </div>
+    </div>
+    <!-- Add more achievements as needed -->
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-header">
+    <div class="section-tag">Events</div>
+    <h2>Events & appearances</h2>
+    <p>Yoga events I have organized and been invited to participate in.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="events-grid">
+    <!-- REPLACE all below with your real events -->
+    <div class="event-card">
+      <span class="event-type type-org">Organized</span>
+      <div class="event-title">International Yoga Day Camp</div>
+      <div class="event-meta">
+        <span>📅 June 21, 2024</span>
+        <span>📍 Indore, MP</span>
+        <span>👥 150+ participants</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <span class="event-type type-inv">Invited</span>
+      <div class="event-title">Corporate Wellness Workshop</div>
+      <div class="event-meta">
+        <span>📅 March 2024</span>
+        <span>📍 Add company / venue</span>
+        <span>👥 Add participant count</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <span class="event-type type-org">Organized</span>
+      <div class="event-title">Morning Yoga Retreat — Weekend Camp</div>
+      <div class="event-meta">
+        <span>📅 January 2024</span>
+        <span>📍 Indore, MP</span>
+        <span>👥 Add participant count</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <span class="event-type type-inv">Invited</span>
+      <div class="event-title">State Yoga Championship</div>
+      <div class="event-meta">
+        <span>📅 October 2023</span>
+        <span>📍 MP Sports Authority</span>
+        <span>👥 Add details</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <span class="event-type type-org">Organized</span>
+      <div class="event-title">Add your event name here</div>
+      <div class="event-meta">
+        <span>📅 Month Year</span>
+        <span>📍 Location</span>
+        <span>👥 Participants</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <span class="event-type type-inv">Invited</span>
+      <div class="event-title">Add your event name here</div>
+      <div class="event-meta">
+        <span>📅 Month Year</span>
+        <span>📍 Location</span>
+        <span>👥 Details</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header">
+    <div class="section-tag">Pricing</div>
+    <h2>Session plans & pricing</h2>
+    <p>Flexible plans for online and offline sessions to suit your lifestyle and goals.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-header online">
+        <span class="price-icon">💻</span>
+        <h3>Online Sessions</h3>
+        <p>Via Zoom / Google Meet · Flexible timing</p>
+      </div>
+      <div class="price-body">
+        <div class="price-row">
+          <div>
+            <div class="price-name">Single class</div>
+            <div class="price-note">60 min session</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+          <!-- REPLACE ₹XXX with your actual price -->
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-name">Monthly plan</div>
+            <div class="price-note">12 classes / month</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-name">Private 1-on-1</div>
+            <div class="price-note">Personalized session</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-name">Group batch (5–10)</div>
+            <div class="price-note">Per person per session</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="price-header offline">
+        <span class="price-icon">🧘</span>
+        <h3>Offline Sessions</h3>
+        <p>In-person · Indore location</p>
+      </div>
+      <div class="price-body">
+        <div class="price-row">
+          <div>
+            <div class="price-name">Single class</div>
+            <div class="price-note">60 min session</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-name">Monthly plan</div>
+            <div class="price-note">12 classes / month</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-name">Private 1-on-1</div>
+            <div class="price-note">At my studio</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-name">Home visit session</div>
+            <div class="price-note">Travel extra as applicable</div>
+          </div>
+          <div class="price-amount">₹XXX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pricing-note">
+    Have questions about plans? <a href="#contact">Contact me on WhatsApp</a> — I will help you pick the right plan.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Contact</div>
+    <h2>Get in touch</h2>
+    <p>Ready to start your yoga journey? Reach out to book a session or ask anything.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-grid">
+      <!-- REPLACE href values with your actual links/numbers -->
+      <a href="https://wa.me/91XXXXXXXXXX" class="contact-btn" target="_blank">
+        <div class="contact-btn-icon icon-wa">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">Chat with me</div>
+        </div>
+      </a>
+      <a href="tel:+91XXXXXXXXXX" class="contact-btn">
+        <div class="contact-btn-icon icon-ph">📞</div>
+        <div>
+          <div class="contact-label">Phone call</div>
+          <div class="contact-val">+91 XXXXX XXXXX</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/YOUR_HANDLE" class="contact-btn" target="_blank">
+        <div class="contact-btn-icon icon-ig">📷</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val">@your_handle</div>
+        </div>
+      </a>
+      <a href="YOUR_GOOGLE_PAGE_LINK" class="contact-btn" target="_blank">
+        <div class="contact-btn-icon icon-gm">📌</div>
+        <div>
+          <div class="contact-label">Google page</div>
+          <div class="contact-val">Find us on Google</div>
+        </div>
+      </a>
+    </div>
+    <div class="contact-map">
+      <p>📍 Based in <strong>Indore, Madhya Pradesh</strong><br>
+      Available for online sessions <strong>Pan-India</strong> &amp; offline sessions in Indore</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="aigiri_logo.png" alt="Aigiri Yoga" onerror="this.style.display='none'">
+    <span>Aigiri Yoga</span>
+  </div>
+  <p>
+    Certified Yoga Instructor · Indore, Madhya Pradesh<br>
+    <a href="https://wa.me/91XXXXXXXXXX">WhatsApp</a> &nbsp;·&nbsp;
+    <a href="https://instagram.com/YOUR_HANDLE">Instagram</a> &nbsp;·&nbsp;
+    <a href="YOUR_GOOGLE_PAGE_LINK">Google Page</a>
+  </p>
+  <p style="margin-top:12px; font-size:12px;">© 2025 Aigiri Yoga · All rights reserved</p>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<!-- REPLACE 91XXXXXXXXXX with your actual WhatsApp number -->
+<a href="https://wa.me/91XXXXXXXXXX" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">💬</a>
+<div class="wa-tooltip">Chat on WhatsApp</div>
+
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? '#e8f5e9' : '#a5d6a7';
+    });
+  });
+</script>
+
+</body>
+</html>
