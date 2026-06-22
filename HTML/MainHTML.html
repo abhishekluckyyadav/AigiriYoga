@@ -179,10 +179,10 @@
   }
   .contact-btn:hover { border-color: #4caf50; background: #f1f8f2; transform: translateY(-2px); }
   .contact-btn-icon { width: 44px; height: 44px; min-width: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-  .icon-wa { background: #e8f5e9; }
+  .icon-wa { background: #25d366; }
   .icon-ph { background: #e3f2fd; }
-  .icon-ig { background: #fce4ec; }
-  .icon-gm { background: #fff8e1; }
+  .icon-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .icon-gm { background: #fff; border: 1px solid #e0e0e0; }
   .contact-label { font-size: 11px; color: #9aaa9e; margin-bottom: 2px; }
   .contact-val { font-size: 14px; font-weight: 600; color: #1a3a22; }
   .contact-map { background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 14px; padding: 24px; text-align: center; }
@@ -709,29 +709,52 @@
   <div class="contact-wrapper">
     <div class="contact-grid">
       <!-- REPLACE href values with your actual links/numbers -->
-      <a href="https://wa.me/919302208212" class="contact-btn" target="_blank">
-        <div class="contact-btn-icon icon-wa">💬</div>
+      <a href="https://wa.me/919302208212" class="contact-btn" target="_blank" rel="noopener noreferrer">
+        <div class="contact-btn-icon icon-wa">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32" fill="#fff">
+            <path d="M16 2C8.268 2 2 8.268 2 16c0 2.492.643 4.845 1.768 6.894L2 30l7.338-1.742A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 0 1-5.892-1.608l-.422-.252-4.354 1.034 1.054-4.244-.276-.436A11.56 11.56 0 0 1 4.4 16C4.4 9.59 9.59 4.4 16 4.4S27.6 9.59 27.6 16 22.41 27.6 16 27.6zm6.344-8.672c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.366-.204.232-.406.26-.754.086-.348-.174-1.468-.54-2.796-1.724-1.034-.92-1.732-2.056-1.936-2.404-.204-.348-.022-.536.152-.708.158-.156.348-.406.522-.61.174-.202.232-.348.348-.58.116-.232.058-.436-.028-.61-.088-.174-.784-1.89-1.074-2.588-.282-.678-.57-.586-.784-.596l-.668-.012c-.232 0-.61.086-.928.434-.32.348-1.22 1.19-1.22 2.904s1.248 3.368 1.422 3.6c.174.232 2.456 3.748 5.952 5.256.832.36 1.482.574 1.988.734.836.266 1.596.228 2.198.138.67-.1 2.06-.842 2.352-1.656.29-.814.29-1.512.202-1.656-.086-.144-.318-.232-.666-.406z"/>
+          </svg>
+        </div>
         <div>
           <div class="contact-label">WhatsApp</div>
           <div class="contact-val">Chat with me</div>
         </div>
       </a>
-      <a href="tel:+919302208212" class="contact-btn">
-        <div class="contact-btn-icon icon-ph">📞</div>
+      <a href="tel:+919302208212" class="contact-btn" target="_blank" rel="noopener noreferrer">
+        <div class="contact-btn-icon icon-ph">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#1565c0">
+            <rect x="7" y="1" width="10" height="22" rx="3" ry="3"/>
+            <rect x="10" y="19.5" width="4" height="1.5" rx="0.75" fill="#e3f2fd"/>
+            <rect x="9.5" y="3" width="5" height="1" rx="0.5" fill="#e3f2fd"/>
+          </svg>
+        </div>
         <div>
           <div class="contact-label">Phone call</div>
           <div class="contact-val">+91 9302208212</div>
         </div>
       </a>
-      <a href="https://instagram.com/YOUR_HANDLE" class="contact-btn" target="_blank">
-        <div class="contact-btn-icon icon-ig">📷</div>
+      <a href="https://www.instagram.com/aigiri_yoga" class="contact-btn" target="_blank" rel="noopener noreferrer">
+        <div class="contact-btn-icon icon-ig">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/>
+          </svg>
+        </div>
         <div>
           <div class="contact-label">Instagram</div>
-          <div class="contact-val">@your_handle</div>
+          <div class="contact-val">@AIGIRI_YOGA</div>
         </div>
       </a>
-      <a href="YOUR_GOOGLE_PAGE_LINK" class="contact-btn" target="_blank">
-        <div class="contact-btn-icon icon-gm">📌</div>
+      <a href="https://www.google.com/search?q=aigiri+yoga+Indore" class="contact-btn" target="_blank" rel="noopener noreferrer">
+        <div class="contact-btn-icon icon-gm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48">
+            <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
+            <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
+            <path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/>
+            <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
+          </svg>
+        </div>
         <div>
           <div class="contact-label">Google page</div>
           <div class="contact-val">Find us on Google</div>
@@ -753,16 +776,20 @@
   </div>
   <p>
     Certified Yoga Instructor · Indore, Madhya Pradesh<br>
-    <a href="https://wa.me/919302208212">WhatsApp</a> &nbsp;·&nbsp;
-    <a href="https://instagram.com/YOUR_HANDLE">Instagram</a> &nbsp;·&nbsp;
-    <a href="YOUR_GOOGLE_PAGE_LINK">Google Page</a>
+    <a href="https://wa.me/919302208212" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp;·&nbsp;
+    <a href="https://www.instagram.com/aigiri_yoga" target="_blank" rel="noopener noreferrer">Instagram</a> &nbsp;·&nbsp;
+    <a href="https://www.google.com/search?q=aigiri+yoga+Indore" target="_blank" rel="noopener noreferrer">Google Page</a>
   </p>
   <p style="margin-top:12px; font-size:12px;">© 2025 Aigiri Yoga · All rights reserved</p>
 </footer>
 
 
 
-<a href="https://wa.me/919302208212" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">💬</a>
+<a href="https://wa.me/919302208212" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="#fff">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.492.643 4.845 1.768 6.894L2 30l7.338-1.742A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 0 1-5.892-1.608l-.422-.252-4.354 1.034 1.054-4.244-.276-.436A11.56 11.56 0 0 1 4.4 16C4.4 9.59 9.59 4.4 16 4.4S27.6 9.59 27.6 16 22.41 27.6 16 27.6zm6.344-8.672c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.366-.204.232-.406.26-.754.086-.348-.174-1.468-.54-2.796-1.724-1.034-.92-1.732-2.056-1.936-2.404-.204-.348-.022-.536.152-.708.158-.156.348-.406.522-.61.174-.202.232-.348.348-.58.116-.232.058-.436-.028-.61-.088-.174-.784-1.89-1.074-2.588-.282-.678-.57-.586-.784-.596l-.668-.012c-.232 0-.61.086-.928.434-.32.348-1.22 1.19-1.22 2.904s1.248 3.368 1.422 3.6c.174.232 2.456 3.748 5.952 5.256.832.36 1.482.574 1.988.734.836.266 1.596.228 2.198.138.67-.1 2.06-.842 2.352-1.656.29-.814.29-1.512.202-1.656-.086-.144-.318-.232-.666-.406z"/>
+  </svg>
+</a>
 <div class="wa-tooltip">Chat on WhatsApp</div>
 
 <script>
