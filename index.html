@@ -44,7 +44,6 @@
 </div>
 
 <!-- HERO -->
-<!-- Photo: put your own picture at images/profile.jpg (portrait works best) -->
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-text">
@@ -62,10 +61,32 @@
         <a href="#contact" class="btn-outline-white">Get in Touch</a>
       </div>
     </div>
-    <div class="hero-photo">
-      <img src="images/profile.jpg" alt="Aigiri Yoga instructor" onerror="this.parentNode.classList.add('no-photo')">
-      <img src="images/logo.png" alt="" class="hero-photo-fallback" onerror="this.style.display='none'">
+
+    <!-- HERO SLIDER — add your photos to images/hero/1.jpg, 2.jpg, 3.jpg -->
+    <div class="hero-arch">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active">
+          <img src="images/hero/1.jpg" alt="Aigiri Yoga" onerror="this.closest('.hero-slide').classList.add('slide-empty')">
+        </div>
+        <div class="hero-slide">
+          <img src="images/hero/2.jpg" alt="Aigiri Yoga" onerror="this.closest('.hero-slide').classList.add('slide-empty')">
+        </div>
+        <div class="hero-slide">
+          <img src="images/hero/3.jpg" alt="Aigiri Yoga" onerror="this.closest('.hero-slide').classList.add('slide-empty')">
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots">
+        <button class="hero-dot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+        <button class="hero-dot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+        <button class="hero-dot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+      </div>
+      <!-- fallback logo shown when no images loaded -->
+      <div class="hero-arch-fallback">
+        <img src="images/logo.png" alt="Aigiri Yoga" onerror="this.style.display='none'">
+        <p>Add photos to<br><code>images/hero/</code></p>
+      </div>
     </div>
+
   </div>
 </header>
 
@@ -161,9 +182,7 @@
     <div class="divider"></div>
   </div>
   <div class="gallery-grid" id="galleryGrid">
-    <!-- TO ADD PHOTOS: upload your pictures to the images/gallery/ folder named 1.jpg, 2.jpg ... 6.jpg.
-         Missing photos are hidden automatically, so nothing fake shows online.
-         To add more, copy one block below and change the number + caption. -->
+    <!-- Add photos to images/gallery/ named 1.jpg – 6.jpg. Missing ones hide automatically. -->
     <figure class="gallery-item">
       <img src="images/gallery/1.jpg" alt="Yoga class" loading="lazy" onerror="this.closest('.gallery-item').remove()">
       <figcaption>Group class</figcaption>
