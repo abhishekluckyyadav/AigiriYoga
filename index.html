@@ -181,32 +181,29 @@
     <p>Photos from my classes, events and practice sessions.</p>
     <div class="divider"></div>
   </div>
-  <div class="gallery-grid" id="galleryGrid">
-    <figure class="gallery-item">
-      <img src="images/gallery/1.jpg" alt="Yoga class" loading="lazy" onerror="this.closest('.gallery-item').remove()">
-      <figcaption>Group class</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <img src="images/gallery/2.jpg" alt="Yoga pose" loading="lazy" onerror="this.closest('.gallery-item').remove()">
-      <figcaption>Daily practice</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <img src="images/gallery/3.jpg" alt="Yoga event" loading="lazy" onerror="this.closest('.gallery-item').remove()">
-      <figcaption>Yoga event</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <img src="images/gallery/4.jpg" alt="Workshop" loading="lazy" onerror="this.closest('.gallery-item').remove()">
-      <figcaption>Workshop</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <img src="images/gallery/5.jpg" alt="Outdoor session" loading="lazy" onerror="this.closest('.gallery-item').remove()">
-      <figcaption>Outdoor session</figcaption>
-    </figure>
-    <figure class="gallery-item">
-      <img src="images/gallery/6.jpg" alt="Certification" loading="lazy" onerror="this.closest('.gallery-item').remove()">
-      <figcaption>Certification</figcaption>
-    </figure>
+  <div class="gallery-slider-wrap">
+    <button class="gal-arrow gal-prev" onclick="galStep(-1)" aria-label="Previous">&#8592;</button>
+    <div class="gallery-track" id="galleryTrack">
+      <figure class="gallery-item">
+        <img src="images/gallery/1.jpg" alt="Yoga class" loading="lazy">
+        <figcaption>Group class</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/gallery/2.jpg" alt="Yoga pose" loading="lazy">
+        <figcaption>Daily practice</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/gallery/3.jpg" alt="Yoga event" loading="lazy">
+        <figcaption>Yoga event</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/gallery/4.jpg" alt="Workshop" loading="lazy">
+        <figcaption>Workshop</figcaption>
+      </figure>
+    </div>
+    <button class="gal-arrow gal-next" onclick="galStep(1)" aria-label="Next">&#8594;</button>
   </div>
+  <div class="gal-dots" id="galDots"></div>
 </section>
 
 <!-- ACHIEVEMENTS -->

@@ -30,13 +30,53 @@ window.addEventListener('scroll', () => {
 
 // Hide gallery section if no photos loaded
 window.addEventListener('load', () => {
-  const grid = document.getElementById('galleryGrid');
+  const grid = document.getElementById('galleryTrack');
   if (grid && !grid.querySelector('.gallery-item')) {
     const sec = document.getElementById('gallery');
     if (sec) sec.style.display = 'none';
     document.querySelectorAll('a[href="#gallery"]').forEach(a => a.style.display = 'none');
   }
 });
+
+// Gallery slider
+(function () {
+  const track = document.getElementById('galleryTrack');
+  const dotsBox = document.getElementById('galDots');
+  if (!track) return;
+
+  const items = track.querySelectorAll('.gallery-item');
+  const perView = () => window.innerWidth <= 640 ? 1 : 3;
+  const total = items.length;
+  let current = 0;
+
+  // build dots
+  items.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'gal-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Photo ' + (i + 1));
+    d.addEventListener('click', () => goGal(i));
+    dotsBox.appendChild(d);
+  });
+
+  function goGal(idx) {
+    current = (idx + total) % total;
+    const itemW = items[0].offsetWidth + 16;
+    track.scrollTo({ left: current * itemW, behavior: 'smooth' });
+    dotsBox.querySelectorAll('.gal-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  window.galStep = function (dir) { goGal(current + dir); };
+
+  // sync dot on native swipe
+  track.addEventListener('scroll', () => {
+    const itemW = items[0].offsetWidth + 16;
+    const idx = Math.round(track.scrollLeft / itemW);
+    if (idx !== current) {
+      current = idx;
+      dotsBox.querySelectorAll('.gal-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+  }, { passive: true });
+})();
 
 // Hero slider
 (function () {
