@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aigiri Yoga</title>
-<meta name="description" content="Aigiri Yoga — certified yoga classes available all over India. Online and in-person Hatha yoga, Pranayama and Meditation sessions.">
+<meta name="theme-color" content="#fdfbff">
+<meta name="description" content="Aigiri Yoga — certified yoga classes available all over India. Online and in-person Hatha, prenatal and postnatal yoga, Pranayama and Meditation sessions.">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +29,7 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Book a Session</a>
-  <button class="hamburger" id="hamburger" aria-label="Open menu">
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -46,25 +47,29 @@
 <!-- HERO -->
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-text">
+    <div class="hero-title">
       <span class="hero-kicker">Certified Yoga Instructor · All over India</span>
       <h1>Find balance with <span>Aigiri Yoga</span></h1>
+    </div>
+    <div class="hero-more">
       <p>Discover your strength and transform your life through the ancient practice of yoga — guided with care and intention, online or in person.</p>
       <div class="hero-badges">
         <span class="badge">Hatha Yoga</span>
         <span class="badge">Pranayama</span>
         <span class="badge">Meditation</span>
+        <span class="badge">Prenatal Yoga</span>
+        <span class="badge">Postnatal Yoga</span>
         <span class="badge">Online &amp; Offline</span>
       </div>
       <div class="hero-btns">
-        <a href="#pricing" class="btn-green">View Session Prices</a>
-        <a href="#contact" class="btn-outline-white">Get in Touch</a>
+        <a href="#pricing" class="btn-primary">View Session Prices</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
       </div>
     </div>
 
-    <!-- HERO SLIDER — add your photos to images/hero/1.jpg, 2.jpg, 3.jpg -->
-    <div class="hero-arch">
-      <div class="hero-slider" id="heroSlider">
+    <!-- HERO SLIDER — add photos to images/hero/1.jpg, 2.jpg, 3.jpg -->
+    <div class="hero-arch" id="heroSlider">
+      <div class="hero-slider">
         <div class="hero-slide active">
           <img src="images/hero/1.jpg" alt="Aigiri Yoga" onerror="this.closest('.hero-slide').classList.add('slide-empty')">
         </div>
@@ -80,6 +85,7 @@
         <button class="hero-dot" onclick="goSlide(1)" aria-label="Slide 2"></button>
         <button class="hero-dot" onclick="goSlide(2)" aria-label="Slide 3"></button>
       </div>
+    </div>
 
   </div>
 </header>
@@ -87,11 +93,11 @@
 <!-- STATS BAR -->
 <div class="stats-bar">
   <div class="stat">
-    <div class="stat-num">200+</div>
+    <div class="stat-num">1000+</div>
     <div class="stat-label">Students Taught</div>
   </div>
   <div class="stat">
-    <div class="stat-num">5+</div>
+    <div class="stat-num">8+</div>
     <div class="stat-label">Years Experience</div>
   </div>
   <div class="stat">
@@ -115,14 +121,14 @@
   <div class="about-grid">
     <div class="about-card">
       <h3>My story</h3>
-      <p>
-        I am a passionate yoga instructor based in Indore and teaching students all over India, dedicated to helping students of all levels discover the transformative power of yoga. Over the past 5+ years I have guided hundreds of students toward better health, peace and strength.
-      </p>
+      <p>I am a passionate yoga instructor based in Indore and teaching students all over India, dedicated to helping students of all levels discover the transformative power of yoga. Over the past 8+ years I have guided more than 1,000 students toward better health, peace and strength.</p>
       <p>I believe yoga is not just exercise — it is a way of life.</p>
       <div class="style-tags">
         <span class="style-tag">Hatha Yoga</span>
         <span class="style-tag">Pranayama</span>
         <span class="style-tag">Meditation</span>
+        <span class="style-tag">Prenatal Yoga</span>
+        <span class="style-tag">Postnatal Yoga</span>
         <span class="style-tag">Ashtanga</span>
         <span class="style-tag">Yin Yoga</span>
       </div>
@@ -153,7 +159,7 @@
         <div class="info-icon">🌐</div>
         <div>
           <div class="info-label">Sessions available</div>
-          <div class="info-val">Online (Zoom) & Offline (In-person)</div>
+          <div class="info-val">Online (Zoom) &amp; Offline (In-person)</div>
         </div>
       </div>
       <div class="info-row">
@@ -176,7 +182,6 @@
     <div class="divider"></div>
   </div>
   <div class="gallery-grid" id="galleryGrid">
-    <!-- Add photos to images/gallery/ named 1.jpg – 6.jpg. Missing ones hide automatically. -->
     <figure class="gallery-item">
       <img src="images/gallery/1.jpg" alt="Yoga class" loading="lazy" onerror="this.closest('.gallery-item').remove()">
       <figcaption>Group class</figcaption>
@@ -208,7 +213,7 @@
 <section id="achievements">
   <div class="section-header">
     <div class="section-tag">Achievements</div>
-    <h2>Certifications & recognitions</h2>
+    <h2>Certifications &amp; recognitions</h2>
     <p>Milestones from my yoga journey that reflect my commitment to excellence.</p>
     <div class="divider"></div>
   </div>
@@ -249,7 +254,7 @@
 <section id="events">
   <div class="section-header">
     <div class="section-tag">Events</div>
-    <h2>Events & appearances</h2>
+    <h2>Events &amp; appearances</h2>
     <p>Yoga events I have organized and been invited to participate in.</p>
     <div class="divider"></div>
   </div>
@@ -293,7 +298,7 @@
 <section id="pricing">
   <div class="section-header">
     <div class="section-tag">Pricing</div>
-    <h2>Session plans & pricing</h2>
+    <h2>Session plans &amp; pricing</h2>
     <p>Flexible plans for online and offline sessions to suit your lifestyle and goals.</p>
     <div class="divider"></div>
   </div>
@@ -399,7 +404,7 @@
           <div class="contact-val">Chat with me</div>
         </div>
       </a>
-      <a href="tel:+919302208212" class="contact-btn" target="_blank" rel="noopener noreferrer">
+      <a href="tel:+919302208212" class="contact-btn">
         <div class="contact-btn-icon icon-ph">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#1565c0">
             <rect x="7" y="1" width="10" height="22" rx="3" ry="3"/>
@@ -462,9 +467,7 @@
   <p style="margin-top:12px; font-size:12px;">© 2026 Aigiri Yoga · All rights reserved</p>
 </footer>
 
-
-
-<a href="https://wa.me/919302208212" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/919302208212" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="#fff">
     <path d="M16 2C8.268 2 2 8.268 2 16c0 2.492.643 4.845 1.768 6.894L2 30l7.338-1.742A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 0 1-5.892-1.608l-.422-.252-4.354 1.034 1.054-4.244-.276-.436A11.56 11.56 0 0 1 4.4 16C4.4 9.59 9.59 4.4 16 4.4S27.6 9.59 27.6 16 22.41 27.6 16 27.6zm6.344-8.672c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.366-.204.232-.406.26-.754.086-.348-.174-1.468-.54-2.796-1.724-1.034-.92-1.732-2.056-1.936-2.404-.204-.348-.022-.536.152-.708.158-.156.348-.406.522-.61.174-.202.232-.348.348-.58.116-.232.058-.436-.028-.61-.088-.174-.784-1.89-1.074-2.588-.282-.678-.57-.586-.784-.596l-.668-.012c-.232 0-.61.086-.928.434-.32.348-1.22 1.19-1.22 2.904s1.248 3.368 1.422 3.6c.174.232 2.456 3.748 5.952 5.256.832.36 1.482.574 1.988.734.836.266 1.596.228 2.198.138.67-.1 2.06-.842 2.352-1.656.29-.814.29-1.512.202-1.656-.086-.144-.318-.232-.666-.406z"/>
   </svg>
@@ -472,6 +475,5 @@
 <div class="wa-tooltip">Chat on WhatsApp</div>
 
 <script src="main.js"></script>
-
 </body>
 </html>
